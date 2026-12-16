@@ -1,6 +1,6 @@
-# RiskLab
+# JB Risk
 
-Know your risks and what they could cost. RiskLab keeps a risk register, rates each risk on a probability-impact matrix, plans actions against the serious ones, and shows the risk left over afterwards, in ratings and in money. It runs entirely in the browser: no server, no database, no sign-in. Registers are saved on the device (browser storage) and can be saved to and opened from a file.
+Know your risks and what they could cost. JB Risk keeps a risk register, rates each risk on a probability-impact matrix, plans actions against the serious ones, and shows the risk left over afterwards, in ratings and in money. It runs entirely in the browser: no server, no database, no sign-in. Registers are saved on the device (browser storage) and can be saved to and opened from a file.
 
 ## What it does
 

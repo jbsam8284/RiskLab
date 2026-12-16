@@ -1,4 +1,4 @@
-/* RiskLab ready-made registers.
+/* JB Risk ready-made registers.
    Each template sets a time span, a cost scale and a set of typical risks with likely actions.
    Levels, costs and owners are examples only, for the user to replace.
    Risk: [name, category, owner, cause, effect, L, I, strategy, actions, rL, rI]

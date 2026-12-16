@@ -1,4 +1,4 @@
-/* RiskLab charts: small SVG builders that return markup (no chart library).
+/* JB Risk charts: small SVG builders that return markup (no chart library).
    Before is drawn in the "before" colour and after in the "after" colour (see app.css). */
 (function (root) {
   'use strict';

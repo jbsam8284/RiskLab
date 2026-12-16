@@ -1,4 +1,4 @@
-/* RiskLab risk methods.
+/* JB Risk risk methods.
    Pure maths, no page code, so it can be tested on its own with Node.
    A scale has `size` levels of likelihood (L) and impact (I), numbered 1..size.
    Each likelihood level has a probability band in percent (pLo..pHi) for the time span.

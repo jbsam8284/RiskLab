@@ -1,4 +1,4 @@
-/* RiskLab report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
+/* JB Risk report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
 .report {
   --c0: #9aa0a6; --border: #e1e5ea; --text: #191919; --text-2: #5b636e; --soft: #f0f2f5; --brand: #3a47a0;
   --r1-bg: #cfeed5; --r1-fg: #0d5a22; --r2-bg: #fbe9a6; --r2-fg: #5c4500;

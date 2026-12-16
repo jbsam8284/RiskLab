@@ -1,4 +1,4 @@
-/* RiskLab styles (same layout as DecisionLab). Light and dark themes; dark follows the device unless the user picks one. */
+/* JB Risk styles (same layout as JB Decide). Light and dark themes; dark follows the device unless the user picks one. */
 :root {
   color-scheme: light;
   --bg: #f5f6f8;
@@ -337,7 +337,7 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .45); }
 .notice-noscript { padding: 16px; }
 
 
-/* ---------- RiskLab additions ---------- */
+/* ---------- JB Risk additions ---------- */
 textarea { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; width: 100%; resize: vertical; }
 input[type="date"] { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; min-height: 42px; width: 100%; }
 .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }

@@ -1,4 +1,4 @@
-/* RiskLab app: screens, saving and reports. The maths lives in methods.js. */
+/* JB Risk app: screens, saving and reports. The maths lives in methods.js. */
 (function () {
   'use strict';
 
@@ -281,14 +281,14 @@
 
   function renderHome() {
     current.d = null;
-    document.title = 'RiskLab';
+    document.title = 'JB Risk';
     var list = registers.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; });
     var html = [];
     html.push('<section class="hero"><h1>Know your risks and what they could cost</h1>' +
       '<p>List what could go wrong, score it on a probability-impact matrix, plan what to do about it, and see the likely cost before and after with Monte Carlo simulation.</p>' +
       '<div class="hero-actions"><button type="button" class="primary" data-act="new" data-t="custom">New risk register</button>' +
       '<button type="button" class="secondary" data-act="import">Open a register file</button></div></section>');
-    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install RiskLab</strong>' +
+    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install JB Risk</strong>' +
       '<p>Add it to your home screen. It works without internet.</p></div>' +
       '<button type="button" class="primary" id="install-main">Install app</button></section>');
     if (list.length) {
@@ -311,18 +311,18 @@
     });
     html.push('</ul>');
     html.push('<p class="footnote">Your registers are saved on this device only. Nothing is sent anywhere. ' +
-      '<a href="#/about">How RiskLab works</a></p>');
+      '<a href="#/about">How JB Risk works</a></p>');
     main.innerHTML = html.join('');
     refreshInstall();
   }
 
   function renderAbout() {
     current.d = null;
-    document.title = 'How it works · RiskLab';
+    document.title = 'How it works · JB Risk';
     main.innerHTML = '<article class="prose">' +
       '<p><a href="#/" class="back">← All registers</a></p>' +
-      '<h1>How RiskLab works</h1>' +
-      '<p>RiskLab follows the usual steps of risk management: identify the risks, assess them, plan how to treat them, and check what is left. It adds numbers to each step so the plan can be costed.</p>' +
+      '<h1>How JB Risk works</h1>' +
+      '<p>JB Risk follows the usual steps of risk management: identify the risks, assess them, plan how to treat them, and check what is left. It adds numbers to each step so the plan can be costed.</p>' +
       '<h2>Risk register</h2>' +
       '<p>Each risk has a name, a category, an owner who looks after it, a cause and an effect. Each gets a code (R1, R2 …) that stays with it.</p>' +
       '<h2>Probability-impact matrix</h2>' +
@@ -332,9 +332,9 @@
       '<h2>Expected monetary value (EMV)</h2>' +
       '<p>Every likelihood level stands for a range of chances over the time span, and every impact level for a range of cost. A risk’s expected loss is its average chance × its average cost. Adding these up gives the expected loss of the whole register. Comparing the drop in expected loss with what the actions cost gives the <strong>return on mitigation</strong>. A risk can also have its own estimate in place of the scale’s ranges.</p>' +
       '<h2>Monte Carlo simulation</h2>' +
-      '<p>An average hides the bad outcomes. RiskLab plays out the time span thousands of times. In each run every risk gets a chance picked at random from its range, then happens or not by that chance, and if it happens its cost is drawn from a triangular distribution (lowest, most likely and highest cost). The run’s total loss is the sum. The same random numbers are used before and after the actions, so the difference comes from the actions and not from luck. Risks are treated as independent of each other.</p>' +
-      '<p>From the runs RiskLab reports the mean, the median and percentiles such as P90 (the loss that 9 runs out of 10 stay under, a common basis for a contingency fund), the chance of no loss at all, the chance of going over a budget, a histogram, and a <strong>loss exceedance curve</strong> that shows the chance of losing more than each amount. It also shows which risks make up the worst runs. The random numbers come from a fixed seed, so the same settings give the same result.</p>' +
-      '<p class="muted">RiskLab works with the risks and numbers you enter. It cannot know about risks you leave out, so review the register with the people who will own the risks.</p>' +
+      '<p>An average hides the bad outcomes. JB Risk plays out the time span thousands of times. In each run every risk gets a chance picked at random from its range, then happens or not by that chance, and if it happens its cost is drawn from a triangular distribution (lowest, most likely and highest cost). The run’s total loss is the sum. The same random numbers are used before and after the actions, so the difference comes from the actions and not from luck. Risks are treated as independent of each other.</p>' +
+      '<p>From the runs JB Risk reports the mean, the median and percentiles such as P90 (the loss that 9 runs out of 10 stay under, a common basis for a contingency fund), the chance of no loss at all, the chance of going over a budget, a histogram, and a <strong>loss exceedance curve</strong> that shows the chance of losing more than each amount. It also shows which risks make up the worst runs. The random numbers come from a fixed seed, so the same settings give the same result.</p>' +
+      '<p class="muted">JB Risk works with the risks and numbers you enter. It cannot know about risks you leave out, so review the register with the people who will own the risks.</p>' +
       '</article>';
   }
 
@@ -368,7 +368,7 @@
 
   function renderRegister(d, step) {
     current.d = d; current.step = step;
-    document.title = d.title + ' · RiskLab';
+    document.title = d.title + ' · JB Risk';
     main.innerHTML = registerHeader(d, step) + '<div id="step" class="step"></div>' + stepNav(d, step);
     renderStep();
     var act = main.querySelector('.tab.active');
@@ -737,7 +737,7 @@
     var miss = needRisks(d);
     if (miss) return { ok: false, html: miss };
     var t = analyse(d), x = simNumbers(d), sh = simHeadline(d, x), parts = [];
-    parts.push('<header class="r-head"><p class="r-brand">RiskLab risk report</p><h1>' + esc(d.title) + '</h1>' +
+    parts.push('<header class="r-head"><p class="r-brand">JB Risk risk report</p><h1>' + esc(d.title) + '</h1>' +
       '<p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + plural(d.risks.length, 'risk', 'risks') + ' · Time span: ' + esc(d.period) + ' · Scale ' + d.scale.size + ' × ' + d.scale.size + '</p></header>');
     parts.push('<section><h2>Summary</h2><p class="r-lead">' + esc(matrixHeadline(d, t)) + '</p>' +
       '<ul class="statements"><li>' + esc(treatHeadline(d, t)) + '</li><li>' + esc(sh.before) + '</li><li>' + esc(sh.after) + '</li>' +
@@ -766,7 +766,7 @@
       '<div><table class="mini"><thead><tr><th>Impact</th><th class="num">Cost</th></tr></thead><tbody>' +
       d.scale.I.map(function (l, i) { return '<tr><td>' + (i + 1) + ' ' + esc(l.label) + '</td><td class="num">' + money(d, l.lo) + '–' + money(d, l.hi) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' +
       '<p class="small">Ratings by score (likelihood × impact): Low below ' + d.scale.th.medium + ', Medium from ' + d.scale.th.medium + ', High from ' + d.scale.th.high + ', Extreme from ' + d.scale.th.extreme + '. Risks rated ' + esc(appetiteText(d)) + ' need action.</p></section>');
-    parts.push('<footer class="r-foot"><p>Made with RiskLab. Methods: probability-impact matrix, expected monetary value, and Monte Carlo simulation with triangular cost distributions and independent risks. ' +
+    parts.push('<footer class="r-foot"><p>Made with JB Risk. Methods: probability-impact matrix, expected monetary value, and Monte Carlo simulation with triangular cost distributions and independent risks. ' +
       (d.example ? 'Some levels and costs come from a template and are examples. ' : '') + 'The results cover only the risks listed.</p></footer>');
     return { ok: true, html: '<article class="report">' + parts.join('') + '</article>' };
   }
@@ -778,7 +778,7 @@
       '<button type="button" class="secondary" data-act="print">Print or save as PDF</button>' +
       '<button type="button" class="secondary" data-act="csv">Download register (CSV)</button>' +
       '<button type="button" class="secondary" data-act="export">Save register as a file</button></div>' +
-      '<p class="small muted">The report is a web page you can open on any device, email or print. The CSV opens in Excel or Google Sheets. The register file opens again in RiskLab.</p>' +
+      '<p class="small muted">The report is a web page you can open on any device, email or print. The CSV opens in Excel or Google Sheets. The register file opens again in JB Risk.</p>' +
       b.html;
   }
 
@@ -907,7 +907,7 @@
       var b = reportBody(d);
       if (!b.ok) return;
       getReportCss().then(function (css) {
-        var doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · RiskLab report</title><style>body{margin:0;padding:16px 0;background:#f0f2f5}' + css + '</style></head><body>' + b.html + '</body></html>';
+        var doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · JB Risk report</title><style>body{margin:0;padding:16px 0;background:#f0f2f5}' + css + '</style></head><body>' + b.html + '</body></html>';
         download(slug(d.title) + '-risk-report.html', doc, 'text/html');
         toast('Report downloaded.');
       }).catch(function () { toast('The report could not be made offline. Try again online once.'); });
@@ -960,7 +960,7 @@
     var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), d = current.d;
     if (!f || !d) return;
     var id = t.getAttribute('data-id'), k = t.getAttribute('data-k'), r = id ? findRisk(d, id) : null;
-    if (f === 'title') { d.title = t.value.slice(0, 120) || 'Untitled register'; document.title = d.title + ' · RiskLab'; touch(d); }
+    if (f === 'title') { d.title = t.value.slice(0, 120) || 'Untitled register'; document.title = d.title + ' · JB Risk'; touch(d); }
     else if (f === 'period') { d.period = t.value.slice(0, 60) || 'the next 12 months'; touch(d); }
     else if (f === 'currency') { d.currency = t.value.slice(0, 4) || '₹'; touch(d); }
     else if (f === 'lvl') {
@@ -1051,7 +1051,7 @@
         registers.push(d); save();
         toast('Opened “' + d.title + '”.');
         go('#/r/' + d.id + '/' + (d.risks.length ? 'matrix' : 'risks'));
-      } catch (err) { toast('That file is not a RiskLab register.'); }
+      } catch (err) { toast('That file is not a JB Risk register.'); }
     };
     reader.readAsText(file);
   });
