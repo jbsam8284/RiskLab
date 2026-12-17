@@ -2,7 +2,7 @@
   "name": "JB Risk",
   "short_name": "JB Risk",
   "description": "Risk register, probability-impact matrix, mitigation planning and Monte Carlo simulation in your browser.",
-  "id": "./",
+  "id": "/RiskLab/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
